@@ -14,7 +14,7 @@ $$
 100 \times \frac{W_{\mathrm{planner}}-W_{\mathrm{market}}}{W_{\mathrm{planner}}-W_{\mathrm{autarky}}}.
 $$
 
-This percentage measures the share of the planner’s attainable surplus that the market forgoes. The README chart shows the low-risk columns of the Figure 3 sweep through Δ = 2.5. The full sweep extends to 3.
+This percentage measures the share of the planner’s attainable surplus that the market forgoes. The README displays the MATLAB export of Figure 2 converted from PDF to PNG. Its table reports the five rows of `table2_sensitivity.csv` at the precision used in the paper.
 
 ## Output files
 
@@ -35,12 +35,11 @@ A full run writes to `matlab/figures_output_revision/`. For an auditable run, st
 
 The driver also saves intermediate `stage*.mat` files, a `manifest.mat` with parameters and results, a run summary in `summary.txt` and a transcript in `console_log.txt`. Files from previous runs can remain when a switch is off. Check the switches in the summary before using an optional output.
 
-To inspect the row behind the headline comparison after a successful full run, use
+To inspect the five cases shown in the README after a successful full run, use
 
 ```matlab
-T = out.revision_tables.sweep;
-idx = abs(T.Delta - 2) < 1e-10;
-disp(T(idx, {'Delta','PlannerAlphaH','PlannerAlphaL','MarketAlphaL','WelfareLossPct'}))
+T = out.revision_tables.sensitivity;
+disp(T(:, {'nH','nL','VarianceRatio','PlannerAlphaH','PlannerAlphaL','MarketAlphaL','WelfareLossPct'}))
 ```
 
 ## Multiple equilibria

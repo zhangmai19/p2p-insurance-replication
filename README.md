@@ -1,15 +1,34 @@
 # Voluntary participation in peer-to-peer insurance
 
-**MATLAB replication materials** for *Voluntary Partial Participation in Peer-to-Peer Insurance with Heterogeneous Risks*  
+**MATLAB replication materials** for *Voluntary Partial Participation in Peer-to-Peer Insurance with Heterogeneous Risks*
+
 Tim J. Boonen, Ka Chun Cheung and Mai Zhang
 
-How much risk will people share when they can choose their own contribution rates? This code compares a planner’s menu of contracts with a decentralized insurance pool. It computes feasible contracts, finds equilibrium contributions and measures the welfare cost of lower participation.
+How much risk do people share when they choose their own contributions? The code compares a planner’s menu of contracts with a decentralized insurance pool. It computes feasible contracts, finds equilibrium contribution rates and measures the welfare difference between the two arrangements.
 
 [Quick check](#quick-check) · [Full replication](#full-replication) · [Output guide](docs/outputs.md) · [MATLAB source](matlab/)
 
-![Benchmark low-risk contribution rates as the mean-loss gap rises. At a gap of 2, the planner rate is 0.901 and the market rate is zero.](docs/participation.svg)
+## Planner and market outcomes
 
-In the balanced benchmark, the market loses all low-risk contributions at a mean-loss gap of **2**. At that same gap, low-risk participants contribute about **90%** under the planner’s menu. The market forgoes **21.83%** of the planner’s welfare gain over autarky. These values depend on the calibration.
+In a pool with 20 members of each risk type and a mean-loss gap of 2, low-risk members contribute **90%** under the planner’s menu and **0%** in the market. The market forgoes **21.83%** of the welfare gain the planner can achieve over autarky.
+
+<p align="center">
+  <img src="docs/figure2_geometry.png" width="510" alt="A red circle marks the planner's allocation at (0.97, 0.90). A triangle marks the market equilibrium at (1, 0). The shaded area contains feasible allocations.">
+</p>
+
+**Figure 2.** Planner and market allocations at a mean-loss gap of 2. Each axis shows the fraction of losses shared by one risk type. The blue line traces the upper boundary of the feasible set. [MATLAB source](matlab/figure2_geometry.m)
+
+**Table 2.** Sensitivity to pool composition and the variance ratio at the same mean-loss gap. [MATLAB source](matlab/export_revision_tables.m)
+
+| Members (H, L) | Variance ratio H/L | Planner rates (H, L) | Market rate L | Welfare loss |
+| :--- | ---: | :--- | ---: | ---: |
+| (20, 20) | 4 | (0.97, 0.90) | 0 | 21.83% |
+| (30, 10) | 4 | (1, 0) | 0 | 0% |
+| (10, 30) | 4 | (1, 1) | 0.61 | 6.42% |
+| (20, 20) | 2 | (0.97, 0.95) | 0 | 34.96% |
+| (20, 20) | 8 | (0.96, 0.80) | 0 | 12.82% |
+
+H and L denote the high-risk and low-risk types. Welfare loss is measured at the stable active market equilibrium as a percentage of the planner’s attainable gain over autarky. The first row corresponds to Figure 2.
 
 ## Quick check
 
@@ -20,14 +39,7 @@ addpath('matlab')
 result = check_benchmark();
 ```
 
-This [short example](matlab/check_benchmark.m) runs the solvers without creating files or opening figures. It checks two cases.
-
-| Case | Expected result |
-| --- | --- |
-| 20 high-risk and 20 low-risk members, mean-loss gap 2 | Planner rates (0.9674, 0.9008), market rates (1, 0) |
-| 3 high-risk and 6 low-risk members, mean-loss gap 1.02 | Three active low-risk equilibrium rates of 0, 0.10 and 0.20 |
-
-Rates in each pair are ordered **high risk, low risk**. In the second case, the two positive roots coexist with low-risk exclusion. [How the solver distinguishes the branches](docs/outputs.md#multiple-equilibria).
+The [quick check](matlab/check_benchmark.m) verifies the first row of Table 2 without writing files or opening figures. It also checks a second example with three active low-risk equilibrium rates of 0, 0.10 and 0.20. [How the solver distinguishes these outcomes](docs/outputs.md#multiple-equilibria).
 
 ## Full replication
 
@@ -43,14 +55,7 @@ disp(out.outdir)
 
 For only the main figures and core tables, use `out = generate_all_figures(false, false);`. The first switch controls the adjustment plot. The second controls the local multiplicity study.
 
-| Research question | Code | Outputs |
-| --- | --- | --- |
-| Which contracts satisfy participation and incentive constraints? | [Planner solver](matlab/planner_solve.m) · [Exact IC](matlab/exact_ic_slacks.m) | Figures 1–2 and Table 1 |
-| How does the market outcome change with the mean-loss gap? | [Equilibrium solver](matlab/find_ne.m) · [Parameter sweep](matlab/figure3_wedge.m) | Figure 3 and its underlying CSV |
-| How sensitive are the results to pool composition, risk and preferences? | [Sensitivity cases](matlab/export_revision_tables.m) | Tables 2 and S1 |
-| When can several equilibrium rates coexist? | [Adjustment plot](matlab/figureS1_two_root_adjustment.m) · [Local check](matlab/check_local_multiplicity.m) | Two-root comparison, optional plot and local diagnostics |
-
-The [driver](matlab/generate_all_figures.m) runs [eight preflight checks](matlab/preflight.m) and checks benchmark values throughout the calculation. On success, the console prints `All requested outputs generated.` See the [output guide](docs/outputs.md) for filenames, interpretation and troubleshooting.
+The [driver](matlab/generate_all_figures.m) runs [eight preflight checks](matlab/preflight.m) and verifies benchmark values throughout the calculation. On success, the console prints `All requested outputs generated.` See the [output guide](docs/outputs.md) for filenames, interpretation and troubleshooting.
 
 ## Explore a different mean-loss gap
 
