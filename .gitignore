@@ -1,0 +1,10 @@
+# Generated figures, data, console logs and machine-specific output
+/figures_output_revision/
+/matlab/figures_output_revision/
+*.asv
+*.m~
+*.mat
+*.log
+*.mex*
+.DS_Store
+Thumbs.db
